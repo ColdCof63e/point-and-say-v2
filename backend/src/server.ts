@@ -59,6 +59,23 @@ app.post("/api/v1/identify", async(req, res) => {
   }
 });
 
+app.post('/api/v1/feedback', (req, res) => {
+  try {
+    const {objectEnglish, correctedWord, language="French"} = req.body || {};
+    if(!objectEnglish || !correctedWord){
+      return res.status(400).json({error: `Missing Object English: ${objectEnglish} and Correct Word: ${correctedWord}`})
+    }
+    return res.status(202).json({status: "Queued", memory: {
+      objectEnglish,
+      correctedWord,
+      language
+    }})
+  } catch (err) {
+    console.error("Feedback error", err);
+    return res.status(500).json({error: "Processing Object English or Correct Word failed!"})
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`API shield listening on http://localhost:${PORT}`);
 });
